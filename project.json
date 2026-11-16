@@ -1,0 +1,16 @@
+{
+  "name": "DMP Cheatsheet",
+  "main_doc": "main.typ",
+  "engine": "typst",
+  "typst": {
+    "version": "0.15.1"
+  },
+  "checkpoints": {
+    "mode": "engine_dependencies"
+  },
+  "color": "#8eecf5",
+  "kind": "",
+  "exports": [],
+  "hidden": false,
+  "forked_from": null
+}
