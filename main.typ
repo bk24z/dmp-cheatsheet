@@ -1,21 +1,21 @@
 #set document(title: "DMP Cheat Sheet")
-#set page(paper: "a4", margin: 0.25cm, columns: 3)  // no page numbers, like \pagestyle{empty}
-#set columns(gutter: 0.45cm)                      // \columnsep
+#set page(paper: "a4", margin: 1cm, columns: 3)  // no page numbers, like \pagestyle{empty}
+#set columns(gutter: 0.35cm)                      // \columnsep
 
-// LaTeX 10pt article look (parskip: no indent, gap between paragraphs)
-#set text(font: ("New Computer Modern", "Libertinus Serif"), size: 10pt)
-#set par(justify: true, leading: 0.55em, spacing: 0.75em, first-line-indent: 0pt)
+// Compact, print-safe three-column layout
+#set text(font: ("New Computer Modern", "Libertinus Serif"), size: 9.3pt)
+#set par(justify: false, leading: 0.33em, spacing: 0.35em, first-line-indent: 0pt)
 
-// = is \subsection* (12pt bold), == is \subsubsection* (10pt bold), no numbering
+// Headings: bold, unnumbered
 #show heading: set text(weight: "bold")
-#show heading.where(level: 1): set text(size: 12pt)
-#show heading.where(level: 1): set block(above: 1.3em, below: 0.7em)
-#show heading.where(level: 2): set text(size: 10pt)
-#show heading.where(level: 2): set block(above: 1.1em, below: 0.6em)
+#show heading.where(level: 1): set text(size: 10.5pt)
+#show heading.where(level: 1): set block(above: 0.7em, below: 0.3em)
+#show heading.where(level: 2): set text(size: 9.3pt)
+#show heading.where(level: 2): set block(above: 0.55em, below: 0.25em)
 
 // itemize[noitemsep, leftmargin=*]: bullets flush with the column edge
-#set list(indent: 0pt, body-indent: 0.5em, spacing: 0.4em)
-#set enum(indent: 0.5em, body-indent: 0.5em, spacing: 0.6em)
+#set list(indent: 0pt, body-indent: 0.5em, spacing: 0.12em)
+#set enum(indent: 0.5em, body-indent: 0.5em, spacing: 0.12em)
 
 #set table(inset: 3pt, stroke: 0.5pt)
 
@@ -28,15 +28,11 @@
 // 1.2: Epp 2.1–2.2
 $not$ not, $and$ and, $or$ or, $->$ if…then, $<->$ iff, \ $forall$ for all, $exists$ there exists, $equiv$ same meaning
 
-For $P -> Q$:
-- Converse: $Q -> P$
-- Inverse: $not P -> not Q$
-- Contrapositive: $not Q -> not P$ $equiv P -> Q$ (equivalent to original)
-- Negation: $P and not Q$
-- $P -> Q equiv not P or Q$, F only if $P$ T and $Q$ F
+For $P -> Q$: converse $Q -> P$; inverse $not P -> not Q$; contrapositive $not Q -> not P$ (equivalent); negation $P and not Q$.
+$P -> Q equiv not P or Q$; false only for T $->$ F.
 
 // 1.2: Epp 2.2
-*Biconditional:* \ $P <-> Q equiv (P and Q) or (not P and not Q)$ \ $equiv (P -> Q) and (Q -> P)$ \ T iff $P, Q$ match
+*Biconditional:* $P <-> Q equiv (P and Q) or (not P and not Q)$ \ $equiv (P -> Q) and (Q -> P)$ \ T iff $P, Q$ match
 
 // 1.2: Epp 2.1
 *De Morgan's:* $not (A and B) equiv not A or not B$, \ $not (A or B) equiv not A and not B$
@@ -50,7 +46,7 @@ equiv exists x forall y, not P(x,y)$
 
 Flip every quantifier; keep variable order.
 
-*Order matters:*\ $forall x exists y, P(x, y) eq.not exists y forall x, P(x, y)$
+*Order matters:*\ $forall x exists y, P(x, y) eq.not exists y forall x, P(x, y)$ (in general).
 
 = Sets & Functions
 
@@ -69,17 +65,9 @@ Flip every quantifier; keep variable order.
 *Even:* $n = 2k$; *Odd:* $n = 2k + 1$,\
 where $k in ZZ$.
 
-*Direct proof:* Assume $P$, apply definitions
-and algebra to establish $Q$.
-
-*Proving iff:* Prove both $P -> Q$ and
-$Q -> P$ separately. Choose a proof
-method independently for each direction.
-
-*Prove or disprove:* Test small values, zero, -ve values and domain restrictions for a counterexample before attempting a general proof.
-
-*Counterexample:* Find one case where $P$
-is true and $Q$ is false to disprove $P -> Q$.
+*Direct:* Assume $P$, derive $Q$.
+*Iff:* Prove both $P -> Q$ and $Q -> P$.
+*Disprove:* Find $P$ true, $Q$ false. Test zero, negatives, small values & domain restrictions.
 
 // 2.2: Epp 4.3
 *Rational:* $x in QQ <-> x = a/b$,\
@@ -108,12 +96,7 @@ where $n,d,q,r in ZZ$ and $q,r$ are unique.
 
 $q = floor(n/d)$, $r = n mod d$.
 
-// TODO: REMOVE AFTER COVERING MOD ARITHMETIC
-*Modular addition:*
-$(a+b) mod m = ((a mod m)+(b mod m)) mod m$.
-
-For divisibility proofs, consider all
-possible remainders instead of actual values.
+For divisibility proofs use cases on remainders.
 
 // 2.5: Epp 4.7
 *Contraposition:* To prove $P -> Q$,\
@@ -129,11 +112,7 @@ For $S = (P -> Q)$, assume $P and not Q$.
 = Induction
 
 // 3.1: Epp 5.2
-*Weak induction* ($n >= n_0$):
-- Define $P(n)$; prove base case $P(n_0)$.
-- IH: assume $P(k)$ for arbitrary integer $k >= n_0$.
-- Step: use IH to prove $P(k+1)$.
-- Conclude $forall n in ZZ, n >= n_0 -> P(n)$ by induction.
+*Weak induction* ($n >= n_0$): define $P(n)$; prove $P(n_0)$; IH assumes $P(k)$ for arbitrary integer $k>=n_0$; use IH to prove $P(k+1)$; conclude all integers $n>=n_0$ by induction.
 
 *Equalities:* expose the IH, e.g.
 $sum_(i=1)^(k+1) a_i = sum_(i=1)^k a_i + a_(k+1)$.
@@ -185,15 +164,8 @@ counterexample implies a smaller one.
 - $x in A union B <-> x in A or x in B$
 - $x in A - B <-> x in A and x in.not B$
 
-*Element method:* To prove $A subset.eq B$:
-- Let $x in A$ be arbitrary.
-- Unpack definitions and use assumptions.
-- Establish $x in B$.
-- Since $x$ was arbitrary, $A subset.eq B$.
-
-For $A = B$, prove both subset directions. Union often requires proof by cases.
-
-*Disproof:* Find sets and an element $x in A$ but $x in.not B$.
+*Element proof:* Arbitrary $x in A$; use definitions to show $x in B$; conclude $A subset.eq B$. For equality prove both inclusions. Union often needs cases.
+*Disproof:* Find $x in A$ but $x in.not B$.
 
 // 4.2: Epp 6.3
 *Algebraic proof:* Start with one side, apply set identities until reaching the other. Justify each equality.
@@ -222,24 +194,14 @@ Same principle applies to probabilities.
 - Multiples of $d$: $floor(N/d)$.
 - Divisible by both $a,b$: $floor(N/"lcm"(a,b))$.
 - Use LCM, not $a b$, unless coprime.
-- Uniform probability: favourable / total.
 
 = Functions
 
 // 4.4–4.5: Epp 7.1–7.2
 $f:A -> B$: $A$ domain, $B$ codomain. Range = actual outputs, possibly a subset of $B$.
 
-*Injective (one-to-one):* At most one input per output.
-- Prove: assume $f(x_1)=f(x_2)$ for arbitrary inputs; derive $x_1=x_2$.
-- Disprove: find distinct inputs with equal outputs.
-
-*Surjective (onto):* At least one input per codomain element.
-- Let $y in B$ be arbitrary.
-- Rearrange $y=f(x)$ to construct an input.
-- Check $x in A$ and verify $f(x)=y$.
-- Disprove: find an unreachable output.
-
-Do not choose a specific numerical output when proving surjectivity. With multiple input variables, choose convenient values (e.g. 0 or 1) for some and solve for the others.
+*Injective:* $f(x_1)=f(x_2) => x_1=x_2$. Disprove with distinct inputs, equal outputs.
+*Surjective:* For arbitrary $y in B$, solve $y=f(x)$; check $x in A$ and verify $f(x)=y$. Disprove with unreachable output. Multiple inputs? Fix some to 0 or 1, solve others.
 
 *Piecewise functions:*
 - Injectivity: check same-branch AND cross-branch cases.
@@ -253,15 +215,10 @@ Do not choose a specific numerical output when proving surjectivity. With multip
 *Composition properties:*
 
 For $g:A -> B$, $f:B -> C$:
-- Both injective $=>$ $f compose g$ injective.
-- Both surjective $=>$ $f compose g$ surjective.
-- Both bijective $=>$ composition bijective.
-- $f compose g$ injective $=>$ $g$ injective.
-- $f compose g$ surjective $=>$ $f$ surjective.
-
-The composition being injective does not imply $f$ is injective. The composition being surjective does not imply $g$ is surjective.
-
-Use small arrow diagrams for counterexamples. Once inputs merge, later functions cannot separate them.
+- If both injective/surjective/bijective, composition has same property.
+- $f compose g$ injective $=>$ $g$ injective (not necessarily $f$).
+- $f compose g$ surjective $=>$ $f$ surjective (not necessarily $g$).
+Use arrow diagrams for counterexamples.
 
 $(f compose g)^(-1)=g^(-1) compose f^(-1)$.
 
@@ -281,24 +238,10 @@ To prove equal cardinality: construct a function, prove injectivity and surjecti
 Infinite sets can have the same cardinality as a proper subset.
 
 *Example:* $E={0,2,4,...}$, $|ZZ|=|E|$:
+$h(x)=cases(4x & "if" x>=0, -4x-2 & "if" x<0)$.
+Branches disjoint mod 4. For $y=4k$ choose $x=k$; for $y=4k+2$ choose $x=-k-1$ ($k>=0$ integer).
 
-$h(x)=cases(4x & "if" x>=0, -4x-2 & "if" x<0)$
-
-Outputs have remainder 0 or 2 mod 4, respectively, so branches cannot overlap.
-
-For surjectivity:
-- $y=4k$: choose $x=k$.
-- $y=4k+2$: choose $x=-k-1$.
-
-Here $k$ is a non-negative integer.
-
-*Cantor diagonal argument:*
-
-Assume all reals in $(0,1)$ can be listed as $r_1,r_2,...$ using standard decimal representations (no recurring 9s).
-
-Construct a new decimal whose $n$th digit is 1 if the $n$th digit of $r_n$ is not 1, otherwise 2.
-
-It differs from every $r_n$ in digit $n$, so is absent from the supposedly complete list. Contradiction; $(0,1)$ is uncountable.
+*Cantor diagonal:* Assume a complete list of $(0,1)$ (no recurring 9s). Construct decimal with digit $n$ = 1 if $r_n$'s digit $n$ isn't 1, otherwise 2. Differs from every listed real; contradiction.
 
 // W5: Relations, Modular Arithmetic & Cryptography
 = Relations
@@ -324,14 +267,8 @@ $[x] = {y in A | x R y}$.
 
 Equivalence classes partition the underlying set: disjoint nonempty sets whose union is $A$.
 
-For $x R y <-> m divides (x-y)$:
-- Reflexive: $x-x=0=m dot 0$.
-- Symmetric: $x-y=m k$ implies $y-x=m(-k)$.
-- Transitive: $x-y=m a$, $y-z=m b$ imply $x-z=m(a+b)$.
-- All witnesses must be integers.
-
-Classes are $[0],[1],...,[m-1]$, where
-$[r]={m k+r | k in ZZ}$.
+For congruence mod $m$: reflexive $x-x=0$; symmetric $x-y=m k => y-x=m(-k)$; transitive $x-y=m a$, $y-z=m b => x-z=m(a+b)$.
+Classes $[r]={m k+r | k in ZZ}$, $r=0,...,m-1$.
 
 *Partial order:* reflexive, antisymmetric and transitive.
 
@@ -345,8 +282,7 @@ $a equiv b (mod m) <-> m divides (a-b)$.
 $a mod m$ is the unique remainder $r$ with
 $0 <= r < m$.
 
-For negative numbers, subtract the largest multiple of $m$ not exceeding $a$.
-E.g. $-13 mod 5=2$.
+For negatives subtract the largest multiple of $m$ not exceeding $a$; $-13 mod 5=2$.
 
 If $a equiv b (mod m)$ and $c equiv d (mod m)$:
 - $a+c equiv b+d (mod m)$
@@ -355,7 +291,7 @@ If $a equiv b (mod m)$ and $c equiv d (mod m)$:
 - $a^k equiv b^k (mod m)$, $k >= 1$.
 
 Reduce operands before calculating.
-Do not divide congruences without justification.
+Do not cancel/divide without justification.
 
 *Caesar cipher:* letters $A=0,...,Z=25$.
 - Encrypt: $c=(m+k) mod 26$.
@@ -373,33 +309,13 @@ $gcd(a, b)=gcd(b, a mod b)$.
 Repeat until remainder is zero.
 $gcd(a, 0)=|a|$.
 
-*Extended Euclidean algorithm (EEA):*
-Find integers $x,y$ such that
-$a x+b y=gcd(a, b)$ (Bézout's identity).
+*Extended Euclidean algorithm (EEA):* Find integers $x,y$: $a x+b y=gcd(a, b)$ (Bézout).
+Euclidean divisions $a=b q+r$; rearrange $r=a-b q$; back-substitute from last nonzero remainder, collect coefficients; check.
 
-1. Write Euclidean divisions $a=b q+r$.
-2. Rearrange each as $r=a-b q$.
-3. Back-substitute from the last nonzero remainder.
-4. Collect coefficients of the original $a,b$.
-
-Check by substituting the coefficients.
-
-*Linear Diophantine equation:*
-$a x+b y=c$, with $x,y in ZZ$.
-
-Let $d=gcd(a, b)$.
-Solutions exist iff $d divides c$.
-
-1. Use EEA to obtain $a u+b v=d$.
-2. Scale by $c/d$:
-  $x_0=u c/d$, $y_0=v c/d$.
-3. General integer solutions:
-
-$x=x_0+(b/d)t$
-
-$y=y_0-(a/d)t$, $t in ZZ$.
-
-Remember: swap coefficients in the general solution!
+*Diophantine:* $a x+b y=c$, $d=gcd(a, b)$. Solutions iff $d divides c$.
+EEA: $a u+b v=d$; particular $x_0=u c/d$, $y_0=v c/d$.
+General: $x=x_0+(b/d)t$,
+$y=y_0-(a/d)t$, $t in ZZ$ (swap coefficients!).
 
 *Euclid's lemma:* for prime $p$,
 $p divides (a b) => p divides a or p divides b$.
@@ -410,45 +326,15 @@ and $gcd(a, b)=1$, then $a b divides n$.
 = Modular Inverses & RSA
 
 // 5.4: Epp 8.4
-*Modular inverse:* $a^(-1) equiv x (mod m)$
-iff $a x equiv 1 (mod m)$.
+*Modular inverse:* $a x equiv 1 (mod m)$ exists iff $gcd(a, m)=1$. EEA: $a x+m y=1$; inverse $x mod m$.
 
-Exists iff $gcd(a, m)=1$.
+*RSA:* Distinct primes $p,q$; $n=p q$; $phi(n)=(p-1)(q-1)$.
+Choose $1<e<phi(n)$ with $gcd(e, phi(n))=1$; $d=e^(-1) mod phi(n)$ via EEA.
+Public key $(n,e)$; private $(n,d)$.
+Encrypt $c=m^e mod n$; decrypt $m=c^d mod n$.
+Security relies on difficulty of factoring $n$.
 
-Use EEA:
-$a x+m y=1$.
-
-Taking modulo $m$, the $m y$ term vanishes:
-$a x equiv 1 (mod m)$.
-
-Inverse is $x mod m$.
-If $x$ is negative, add multiples of $m$ until
-$0 <= x < m$.
-
-*RSA key generation:*
-1. Choose distinct primes $p,q$.
-2. $n=p q$.
-3. $phi(n)=(p-1)(q-1)$.
-4. Choose $1<e<phi(n)$ with $gcd(e, phi(n))=1$.
-5. Find $d=e^(-1) mod phi(n)$ using EEA.
-
-Public key: $(n,e)$.
-Private key: $(n,d)$.
-
-*Encryption:* $c=m^e mod n$.
-
-*Decryption:* $m=c^d mod n$.
-
-RSA relies on the difficulty of factorising
-$n$ into its two large prime factors.
-Knowing $p,q$ allows calculation of $phi(n)$
-and hence $d$.
-
-*Repeated squaring:*
-To calculate $a^k mod m$:
-- Calculate $a^1,a^2,a^4,a^8,...$ by squaring the previous remainder modulo $m$.
-- Express $k$ as a sum of powers of 2.
-- Multiply corresponding remainders and reduce again.
+*Repeated squaring:* compute $a^1,a^2,a^4,...$ mod $m$ by successive squaring; write $k$ as sum of powers of 2, multiply relevant remainders mod $m$.
 
 = Fermat's Little Theorem
 
@@ -457,8 +343,7 @@ For prime $p$ and $p divides.not a$:
 
 $a^(p-1) equiv 1 (mod p)$.
 
-Alternative form, valid for ALL integers $a$
-(including multiples of $p$):
+For ALL integers $a$ (even multiples of $p$):
 
 $a^p equiv a (mod p)$.
 
@@ -467,31 +352,10 @@ reduce the exponent modulo $p-1$.
 
 $a^k equiv a^(k mod (p-1)) (mod p)$.
 
-Example: $3^304 mod 11$.
+Example: $3^304 equiv 3^4 equiv 4 (mod 11)$.
 
-$304=10 dot 30+4$.
-
-$3^304 equiv (3^10)^30 dot 3^4$
-
-$equiv 1^30 dot 81 equiv 4 (mod 11)$.
-
-*FLT divisibility proofs:*
-1. Factorise the divisor.
-2. Prove divisibility by each distinct prime factor, using $a^p equiv a (mod p)$.
-3. Since the distinct primes are pairwise coprime, combine their products.
-For repeated prime factors, prove divisibility by the required prime powers separately.
-
-Example: prove $42 divides (n^7-n)$.
-
-$42=2 dot 3 dot 7$.
-
-- Mod 7: $n^7 equiv n$ directly by FLT.
-- Mod 3: $n^7=(n^3)^2 n equiv n^3 equiv n$.
-- Mod 2: $n^2 equiv n$, so $n^7 equiv n$ by repeated substitution.
-
-Thus $2,3,7$ each divide $n^7-n$.
-They are pairwise coprime, so their product
-$42 divides (n^7-n)$.
+*FLT divisibility:* Factor divisor; show divisibility by each prime factor using FLT, combine coprime factors. Repeated factors require prime-power proofs.
+E.g. $42 divides (n^7-n)$: mod 7 directly; mod 3: $(n^3)^2 n equiv n^3 equiv n$; mod 2: $n^2 equiv n => n^7 equiv n$. Combine $2,3,7$.
 
 // W7 · C&D 1.1–1.5
 = Counting and Probability
@@ -499,30 +363,26 @@ $42 divides (n^7-n)$.
 == Counting
 *Product rule:* $n_1 times n_2 times ... times n_k$
 
-*Permutations:* $n P r = n!/(n-r)!$
+*Permutations:* $P(n,r)=n!/(n-r)!$
 
 *Combinations:* $binom(n, r) = n!/(r!(n-r)!)$
 
-*Repeated o_bjects:* $n!/(n_1! n_2! ... n_k!)$
-
-*Multiples of $k$ in $1,...,n$:* $floor(n/k)$
+*Repeated objects:* $n!/(n_1! n_2! ... n_k!)$
 
 == Probability Rules
 $S$: sample space; $A,B$: events.
 
-*Equally likely outcomes:* $P(A) = |A|/|S|$
+*Equally likely outcomes:* $P(A) = frac(abs(A), abs(S))$
 
 *Axioms:* $P(A) >= 0$, $P(S)=1$;
-$P(union.big_i A_i)=sum_i P(A_i)$ for pairwise disjoint events.
-
-*Null event:* $P(emptyset)=0$
+$P(union.big_i A_i)=sum_i P(A_i)$ for pairwise disjoint events; $P(emptyset)=0$.
 
 *Complement:* $P(A^c)=1-P(A)$
 
 *Addition:* $P(A union B)=P(A)+P(B)-P(A inter B)$
 
 == Conditional Probability
-*Conditional:* $P(A|B)=P(A inter B)/P(B)$
+*Conditional:* $P(A|B)=P(A inter B)/P(B)$, $P(B)>0$
 
 *Multiplication:* $P(A inter B)=P(A|B)P(B)$
 
@@ -715,14 +575,7 @@ $"Var"(Z)=a^2 "Var"(X)+b^2 "Var"(Y)+2 a b "Cov"(X,Y)$.
 
 Independent: $"Cov"(X,Y)=0$.
 
-For $Z=sum_i a_i X_i$:
-
-$E(Z)=sum_i a_i E(X_i)$.
-
-If mutually independent:
-$"Var"(Z)=sum_i a_i^2 "Var"(X_i)$.
-
-$"SD"(Z)=sqrt("Var"(Z))$.
+For $Z=sum_i a_i X_i$: $E(Z)=sum_i a_i E(X_i)$; if mutually independent, $"Var"(Z)=sum_i a_i^2 "Var"(X_i)$.
 
 *PDF of sum (convolution):* $Z=X+Y$.
 
@@ -738,11 +591,11 @@ Choose bounds where both PDFs are supported.
 
 *Conditional PMF/PDF:* Joint divided by marginal of given variable (positive denominator):
 
-$p_(X|Y)(x|y)=p_(X,Y)(x,y)/p_Y(y)$;
+$p_(X|Y)(x|y)=frac(p_(X,Y)(x,y), p_Y(y))$;
 
-$f_(X|Y)(x|y)=f_(X,Y)(x,y)/f_Y(y)$.
+$f_(X|Y)(x|y)=frac(f_(X,Y)(x,y), f_Y(y))$.
 
-Independent iff conditional = marginal (where defined; a.e. for PDFs).
+Independence iff conditional = marginal (where defined; a.e. for PDFs).
 
 *Conditional expectation:*
 
@@ -754,9 +607,7 @@ $"Var"(X|Y=y)=E(X^2|Y=y)-E(X|Y=y)^2$.
 
 *Total expectation:* $E(X)=E(E(X|Y))$.
 
-*Total variance:*
-
-$"Var"(X)=E("Var"(X|Y)) + "Var"(E(X|Y))$.
+*Total variance:* $"Var"(X)=E("Var"(X|Y)) + "Var"(E(X|Y))$.
 
 Outer expectation/variance uses marginal of $Y$ as weights, not values of $Y$.
 
