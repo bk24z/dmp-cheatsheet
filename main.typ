@@ -4,7 +4,7 @@
 
 // Compact, print-safe three-column layout
 #set text(font: ("New Computer Modern", "Libertinus Serif"), size: 9.3pt)
-#set par(justify: false, leading: 0.33em, spacing: 0.35em, first-line-indent: 0pt)
+#set par(justify: false, leading: 0.33em, spacing: 0.28em, first-line-indent: 0pt)
 
 // Headings: bold, unnumbered
 #show heading: set text(weight: "bold")
@@ -127,9 +127,7 @@ Use separate integer witnesses for odd,
 even or divisible terms.
 
 // 3.3: Epp 5.3
-*Inequalities:* use IH to build a chain
-towards the target.
-$A > B <-> A-B > 0$; use bounds on $k$.
+*Inequalities:* expose IH in target; chain $A>B>C$. $(k+1)!=(k+1)k!$, $a^(k+1)=a a^k$; use bounds on $k$. Negative multipliers reverse inequality. $A>B <-> A-B>0$.
 
 // 3.4: Epp 5.7
 *Matrices:* $A^(k+1)=A^k A$;
@@ -164,7 +162,7 @@ counterexample implies a smaller one.
 - $x in A union B <-> x in A or x in B$
 - $x in A - B <-> x in A and x in.not B$
 
-*Element proof:* Arbitrary $x in A$; use definitions to show $x in B$; conclude $A subset.eq B$. For equality prove both inclusions. Union often needs cases.
+*Element proof:* Arbitrary $x in A$; use definitions to show $x in B$; conclude $A subset.eq B$. Equality: prove BOTH $A subset.eq B$, $B subset.eq A$. Union often needs cases.
 *Disproof:* Find $x in A$ but $x in.not B$.
 
 // 4.2: Epp 6.3
@@ -241,7 +239,9 @@ Infinite sets can have the same cardinality as a proper subset.
 $h(x)=cases(4x & "if" x>=0, -4x-2 & "if" x<0)$.
 Branches disjoint mod 4. For $y=4k$ choose $x=k$; for $y=4k+2$ choose $x=-k-1$ ($k>=0$ integer).
 
-*Cantor diagonal:* Assume a complete list of $(0,1)$ (no recurring 9s). Construct decimal with digit $n$ = 1 if $r_n$'s digit $n$ isn't 1, otherwise 2. Differs from every listed real; contradiction.
+*Cantor diagonal:* Assume countable; enumerate all. New valid element differs from item $n$ at input $n$; not listed, contradiction.
+- Functions $f_n: ZZ^+ -> {0,1}$: $g(n)=1-f_n(n)$, so $g(n)!=f_n(n)$ and $g!=f_n$ for all $n$.
+- Reals in $(0,1)$: digit $n$ = 1 if $r_n$'s digit $n$ isn't 1, else 2 (no recurring 9s).
 
 // W5: Relations, Modular Arithmetic & Cryptography
 = Relations
@@ -329,7 +329,7 @@ and $gcd(a, b)=1$, then $a b divides n$.
 *Modular inverse:* $a x equiv 1 (mod m)$ exists iff $gcd(a, m)=1$. EEA: $a x+m y=1$; inverse $x mod m$.
 
 *RSA:* Distinct primes $p,q$; $n=p q$; $phi(n)=(p-1)(q-1)$.
-Choose $1<e<phi(n)$ with $gcd(e, phi(n))=1$; $d=e^(-1) mod phi(n)$ via EEA.
+Choose $1<e<phi(n)$, $gcd(e,phi(n))=1$; find $d$: $e d equiv 1 (mod phi(n))$ (EEA or inspection). Swap $e,d$ if both valid.
 Public key $(n,e)$; private $(n,d)$.
 Encrypt $c=m^e mod n$; decrypt $m=c^d mod n$.
 Security relies on difficulty of factoring $n$.
@@ -363,11 +363,11 @@ E.g. $42 divides (n^7-n)$: mod 7 directly; mod 3: $(n^3)^2 n equiv n^3 equiv n$;
 == Counting
 *Product rule:* $n_1 times n_2 times ... times n_k$
 
-*Permutations:* $P(n,r)=n!/(n-r)!$
+*Permutations (order, no repeats):* $P(n,r)=n!/(n-r)!$.
 
-*Combinations:* $binom(n, r) = n!/(r!(n-r)!)$
+*Combinations (unordered):* $binom(n, r) = n!/(r!(n-r)!)$.
 
-*Repeated objects:* $n!/(n_1! n_2! ... n_k!)$
+*Repeated objects:* arrange with duplicates: $n!/(n_1! n_2! ... n_k!)$; ordered draws with replacement: $n^r$.
 
 == Probability Rules
 $S$: sample space; $A,B$: events.
@@ -384,7 +384,8 @@ $P(union.big_i A_i)=sum_i P(A_i)$ for pairwise disjoint events; $P(emptyset)=0$.
 == Conditional Probability
 *Conditional:* $P(A|B)=P(A inter B)/P(B)$, $P(B)>0$
 
-*Multiplication:* $P(A inter B)=P(A|B)P(B)$
+*Multiplication:* $P(A inter B)=P(A|B)P(B)$.
+Without replacement: update counts AND total.
 
 *Independence:* $P(A inter B)=P(A)P(B)$
 
@@ -404,7 +405,7 @@ $P(a<=X<=b)=F(b)-F(a-1)$;
 $P(X>x)=1-F(x)$.
 
 // 8.2 · C&D 2.3
-*Expectation:* $E(X)=sum_x x p(x)$;
+*Expectation (mean):* $E(X)=sum_x x p(x)$;
 $E(g(X))=sum_x g(x)p(x)$.
 
 *Variance:* $"Var"(X)=E(X^2)-[E(X)]^2$;
@@ -482,7 +483,7 @@ $"SD"(a X+b)=|a| "SD"(X)$.
 *Chebyshev:* $P(|X-mu|>=k sigma)<=1/k^2$.
 
 // 9.3 · C&D 3.3
-*Normal:* $X tilde N(mu,sigma^2)$, $sigma=$ SD.
+*Normal (DMP):* $X tilde N(mu,sigma)$, mean $E(X)=mu$, SD $=sigma$, variance $=sigma^2$.
 
 $Z=(X-mu)/sigma tilde N(0,1)$; $x=mu+z sigma$.
 
@@ -492,7 +493,7 @@ $P(Z>z)=1-Phi(z)$;
 
 $P(a<Z<b)=Phi(b)-Phi(a)$.
 
-*Binomial approx:* $"Bin"(n,p) approx N(n p,n p(1-p))$ for large $n$, with $n p,n(1-p)>=10$ as a rule of thumb.
+*Binomial approx:* $"Bin"(n,p) approx N(n p,sqrt(n p(1-p)))$ for large $n$, with $n p,n(1-p)>=10$ as a rule of thumb.
 
 *Continuity correction* ($X$ discrete, $Y$ normal):
 
@@ -535,15 +536,16 @@ Transform bounds too. Differentiate the new CDF; do not just substitute into the
 $p_X(x)=sum_y p_(X,Y)(x,y)$;
 $p_Y(y)=sum_x p_(X,Y)(x,y)$.
 
-*Joint PDF normalisation:*
-$integral integral f_(X,Y)(x,y) dif y dif x=1$
-over the support.
+*Joint PDF probability:* integrate over event within support:
+$P(a<=X<=b,c<=Y<=d)=
+integral_a^b integral_c^d f_(X,Y)(x,y) dif y dif x$.
+Full support integral $=1$.
 
 *Marginal PDFs:*
 $f_X(x)=integral f_(X,Y)(x,y) dif y$;
 $f_Y(y)=integral f_(X,Y)(x,y) dif x$.
 
-Integrate over the unwanted variable's support; treat the other as constant.
+Hold other variable constant; marginal = 0 outside support.
 
 *Independence:* Joint = product of marginals for all pairs (PDFs: almost everywhere). One counterexample within a continuous region suffices.
 
@@ -614,23 +616,18 @@ Outer expectation/variance uses marginal of $Y$ as weights, not values of $Y$.
 // 11.2 · C&D 4.5.1–4.5.2, 4.5.4
 = Limit Distributions
 
-*Random sample:* $X_1,...,X_n$ i.i.d. (independent, identically distributed), mean $mu$, variance $sigma^2$.
+*Random sample:* $X_1,...,X_n$ i.i.d. (independent, identically distributed), each mean $mu$, SD $sigma$, variance $sigma^2$.
 
 *Sample total:* $T=sum_(i=1)^n X_i$.
+Mean $E(T)=n mu$, $"Var"(T)=n sigma^2$, $"SD"(T)=sqrt(n) sigma$.
 
-$E(T)=n mu$, $"Var"(T)=n sigma^2$, $"SD"(T)=sqrt(n) sigma$.
+*Sample mean (avg):* $overline(X)=T/n$.
+Mean $E(overline(X))=mu$, $"Var"(overline(X))=sigma^2/n$, $"SD"(overline(X))=sigma/sqrt(n)$.
 
-*Sample mean:* $overline(X)=T/n$.
-
-$E(overline(X))=mu$, $"Var"(overline(X))=sigma^2/n$, $"SD"(overline(X))=sigma/sqrt(n)$.
-
-*Central Limit Theorem:* For large $n$ (finite positive variance),
-
-$T approx N(n mu,n sigma^2)$;
-
-$overline(X) approx N(mu,sigma^2/n)$.
-
-Exact for normal populations at any $n$.
+*CLT:* Large $n$, $0<sigma^2<infinity$: \
+$T approx N(n mu,sqrt(n) sigma)$; \
+$overline(X) approx N(mu,sigma/sqrt(n))$. \
+Normal population: exact for any $n$.
 
 *Standardise:* $Z=(T-n mu)/(sqrt(n) sigma)$ or $(overline(X)-mu)/(sigma/sqrt(n))$.
 
